@@ -1,0 +1,117 @@
+{%- comment -%}
+  "The Good Stuff." best sellers (Figma: Homepage V2 › Good Stuff)
+  Living background (branch shadows sway, threads creep in). Each card can be linked to a
+  real product: title, price, image and the add-to-cart form then come from Shopify;
+  otherwise the card shows its own fields (as designed).
+{%- endcomment -%}
+{{ 'myco-good-stuff.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'myco-mycelium.js' | asset_url }}" defer></script>
+<script src="{{ 'myco-shadow.js' | asset_url }}" defer></script>
+
+<section class="gs myco-section myco-section--clip" aria-labelledby="gs-title-{{ section.id }}">
+  <myco-shadow class="gs__bg" data-amp="26" data-freq="3" data-creep="l r b t" data-creep-color="28,42,10" data-creep-alpha=".45" data-creep-blur="3">
+    {% render 'myco-image', image: section.settings.bg, fallback: 'myco-goodbg.webp', class: 'myco-bg', alt: '' %}
+  </myco-shadow>
+
+  <div class="myco-wrap gs__wrap">
+    <div class="myco-head">
+      <div class="myco-head__text">
+        <h2 id="gs-title-{{ section.id }}" class="myco-title-xl w-400 myco-on-dark" data-reveal>{{ section.settings.heading }}</h2>
+        <p class="myco-body-lg myco-on-dark" data-reveal style="--d:.1">{{ section.settings.text }}</p>
+      </div>
+      <div data-reveal style="--d:.2">{% render 'myco-button', label: section.settings.button_label, url: section.settings.button_url, style: 'outline-light', arrow: true %}</div>
+    </div>
+  </div>
+
+  <myco-row class="gs__row" data-drift="50">
+    <div class="myco-row__scroller" tabindex="0" role="region" aria-label="{{ section.settings.heading | escape }}">
+      <ul class="myco-row__track" role="list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign b = block.settings
+            assign p = b.product
+            if p != blank
+              assign title = p.title
+              assign url = p.url
+              assign price = p.price | money
+            else
+              assign title = b.title
+              assign url = b.url
+              assign price = b.price
+            endif
+          -%}
+          <li class="gs__card myco-lit" {{ block.shopify_attributes }} data-reveal="right" style="--d:{{ forloop.index0 | times: 0.1 }}">
+            <span class="myco-chip gs__chip">{{ b.chip }}</span>
+            <a class="gs__media" href="{{ url | default: '#' }}" tabindex="-1" aria-hidden="true">
+              {%- if p != blank and p.featured_image != blank -%}
+                {{ p.featured_image | image_url: width: 600 | image_tag: class: 'gs__img', loading: 'lazy', alt: '' }}
+              {%- else -%}
+                {% render 'myco-image', image: b.image, fallback: b.fallback, alt: '', class: 'gs__img', sizes: '280px' %}
+              {%- endif -%}
+            </a>
+            <h3 class="myco-h6 w-400 gs__title"><a href="{{ url | default: '#' }}">{{ title }}</a></h3>
+            <p class="myco-body-sm gs__desc">{{ b.text }}</p>
+            <p class="gs__meta myco-body-lg">
+              <span class="gs__rating">{% render 'myco-icon', name: 'star', size: 16 %}<span>{{ b.reviews }}</span></span>
+              <span class="gs__dot" aria-hidden="true">·</span>
+              <span class="gs__price">{{ price }}</span>
+            </p>
+            {%- if p != blank -%}
+              <form method="post" action="{{ routes.cart_add_url }}" class="gs__form">
+                <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
+                <button type="submit" class="myco-btn myco-btn--glass gs__btn"{% unless p.available %} disabled{% endunless %}><span>{{ b.button_label }}</span>{% render 'myco-icon', name: 'arrow', size: 20 %}</button>
+              </form>
+            {%- else -%}
+              {% render 'myco-button', label: b.button_label, url: url, style: 'glass', arrow: true, class: 'gs__btn' %}
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </myco-row>
+</section>
+
+{% schema %}
+{
+  "name": "Best sellers",
+  "tag": "div",
+  "class": "section-good-stuff",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The Good Stuff." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Not sure where to start? These customer favorites are a pretty good place." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Find Your Favorite" },
+    { "type": "url", "id": "button_url", "label": "Link", "default": "/collections/all" },
+    { "type": "image_picker", "id": "bg", "label": "Background image" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product (fills title, price, image, add to cart)" },
+        { "type": "text", "id": "chip", "label": "Tag", "default": "Tea" },
+        { "type": "text", "id": "title", "label": "Title (no product picked)", "default": "Maitake × CWoods" },
+        { "type": "image_picker", "id": "image", "label": "Image (no product picked)" },
+        { "type": "text", "id": "fallback", "label": "Theme image", "default": "myco-g2.webp" },
+        { "type": "textarea", "id": "text", "label": "Description", "default": "Maitake × CWoods is our mealtime pick for people interested in gut wellness." },
+        { "type": "text", "id": "reviews", "label": "Reviews label", "default": "123 Reviews" },
+        { "type": "text", "id": "price", "label": "Price (no product picked)", "default": "$14.99" },
+        { "type": "url", "id": "url", "label": "Link (no product picked)", "default": "/collections/all" },
+        { "type": "text", "id": "button_label", "label": "Button", "default": "Add to cart" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Best sellers",
+      "blocks": [
+        { "type": "item", "settings": { "chip": "Patch", "title": "Cordyceps VitalityPatch", "fallback": "myco-g1.webp", "text": "Cordyceps VitalityPatch is our pick for people who build their routine around movement." } },
+        { "type": "item", "settings": { "chip": "Tea", "title": "Maitake × CWoods", "fallback": "myco-g2.webp", "text": "Maitake × CWoods is our mealtime pick for people interested in gut wellness." } },
+        { "type": "item", "settings": { "chip": "Tea", "title": "Reishi × Turkey Tail", "fallback": "myco-g3.webp", "text": "Choose Reishi x Turkey Tail if you want both mushrooms in your daily immune-wellness routine." } },
+        { "type": "item", "settings": { "chip": "Patch", "title": "Turkey Tail ImmunityPatch", "fallback": "myco-g1.webp", "text": "Choose Turkey Tail ImmunityPatch if immune wellness is what drew you to functional mushrooms." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

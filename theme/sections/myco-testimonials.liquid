@@ -1,0 +1,80 @@
+{%- comment -%}
+  Testimonials (Figma: Homepage V2 › Customer Testimonials)
+  Draggable row of review cards; the photo melts into the card. Blocks: review.
+{%- endcomment -%}
+{{ 'myco-testimonials.css' | asset_url | stylesheet_tag }}
+
+<section class="ts myco-section myco-section--clip" aria-labelledby="ts-title-{{ section.id }}">
+  <div class="myco-wrap">
+    <div class="myco-head">
+      <div class="myco-head__text">
+        <h2 id="ts-title-{{ section.id }}" class="myco-title w-300 myco-on-light" data-reveal>{{ section.settings.heading | newline_to_br }}</h2>
+        <p class="myco-body-lg myco-muted" data-reveal style="--d:.1">{{ section.settings.text }}</p>
+      </div>
+      <div data-reveal style="--d:.2">{% render 'myco-button', label: section.settings.button_label, url: section.settings.button_url, style: 'outline-dark', arrow: true %}</div>
+    </div>
+  </div>
+  <myco-row class="ts__row" data-drift="40">
+    <div class="myco-row__scroller" tabindex="0" role="region" aria-label="Customer reviews">
+      <ul class="myco-row__track" role="list">
+        {%- for block in section.blocks -%}
+          <li class="ts__card" {{ block.shopify_attributes }} data-reveal="right" style="--d:{{ forloop.index0 | times: 0.1 }}">
+            <figure>
+              <div class="ts__photo">{% render 'myco-image', image: block.settings.image, fallback: block.settings.fallback, alt: '', class: 'ts__img', sizes: '392px' %}</div>
+              <div class="ts__body">
+                <div class="myco-stars" role="img" aria-label="{{ block.settings.rating }} out of 5 stars">
+                  {%- for i in (1..5) -%}<span class="ts__star{% if i > block.settings.rating %} is-off{% endif %}">{% render 'myco-icon', name: 'star', size: 20 %}</span>{%- endfor -%}
+                </div>
+                <blockquote class="myco-h7 ts__quote">“{{ block.settings.quote }}”</blockquote>
+                <figcaption class="ts__who">
+                  <span class="myco-body-lg w-600">{{ block.settings.name }}</span>
+                  {%- if block.settings.verified -%}<span class="ts__ver myco-body-sm">{% render 'myco-icon', name: 'check' %}Verified customer</span>{%- endif -%}
+                </figcaption>
+              </div>
+            </figure>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </myco-row>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "div",
+  "class": "section-testimonials",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Apparently, We're Not\nthe Only Ones Obsessed." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "We love mushrooms, but don’t just take our word for it. Hear from our customers." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Read all reviews" },
+    { "type": "url", "id": "button_url", "label": "Link", "default": "/collections/all" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "fallback", "label": "Theme image", "default": "myco-t1.webp" },
+        { "type": "range", "id": "rating", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "I've noticed a real difference in my mental clarity and focus." },
+        { "type": "text", "id": "name", "label": "Name", "default": "Jenna B." },
+        { "type": "checkbox", "id": "verified", "label": "Verified customer", "default": true }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "review", "settings": { "fallback": "myco-t1.webp", "quote": "I've noticed a real difference in my mental clarity and focus.I've noticed a real difference in my mental clarity and focus." } },
+        { "type": "review", "settings": { "fallback": "myco-t2.webp", "quote": "I've noticed a real difference in my mental clarity and focus.I've noticed a real difference in my mental clarity and focus." } },
+        { "type": "review", "settings": { "fallback": "myco-t3.webp", "quote": "I've noticed a real difference in my mental clarity and focus.I've noticed a real difference in my mental clarity and focus." } },
+        { "type": "review", "settings": { "fallback": "myco-t4.webp", "quote": "I've noticed a real difference in my mental clarity and focus.I've noticed a real difference in my mental clarity and focus." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

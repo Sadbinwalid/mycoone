@@ -1,0 +1,17 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "MycoOne",
+    "theme_version": "1.0.0",
+    "theme_author": "MycoOne",
+    "theme_documentation_url": "https://mycoone.shop",
+    "theme_support_url": "https://mycoone.shop"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "paragraph", "content": "Colours and type come from the Figma styles (see assets/myco-base.css)." },
+      { "type": "checkbox", "id": "show_chat", "label": "Show floating chat button", "default": true }
+    ]
+  }
+]

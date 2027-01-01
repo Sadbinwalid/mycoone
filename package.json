@@ -1,0 +1,14 @@
+{
+  "name": "mycoone",
+  "description": "MycoOne homepage: Shopify OS 2.0 sections, design, motion assets",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs . 8715",
+    "preview": "node tools/build.mjs && node tools/serve.mjs . 8715"
+  },
+  "type": "module",
+  "dependencies": {
+    "liquidjs": "^10.31.2"
+  },
+  "private": true
+}

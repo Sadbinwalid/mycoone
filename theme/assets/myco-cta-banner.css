@@ -1,0 +1,22 @@
+/* CTA banner */
+.cta { background: #fff; padding-block: 64px 96px; }
+.cta__card { position: relative; min-height: 508px; border-radius: var(--r-32); overflow: hidden; background: #f0c890; display: flex; align-items: center; isolation: isolate; }
+.cta__bg { z-index: -1; }
+.cta__copy { position: relative; max-width: 440px; margin-left: 56px; padding-block: 56px; color: var(--myco-text); }
+.cta__text { margin: 24px 0 40px; color: var(--myco-body); }
+.cta__art { position: absolute; right: 64px; top: 50%; width: 480px; margin-top: -217px; }
+.cta__img { width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(82, 32, 18, .22)); }
+@media (max-width: 1279px) { .cta__art { width: 400px; margin-top: -180px; right: 24px; } }
+@media (max-width: 1023px) {
+  .cta { padding-block: 48px 80px; }
+  .cta__card { flex-direction: column; align-items: stretch; min-height: 0; }
+  .cta__copy { margin: 0; padding: 48px 40px 8px; max-width: 560px; }
+  .cta__art { position: relative; right: auto; top: auto; margin: 16px auto 24px; width: min(420px, 80%); }
+}
+@media (max-width: 719px) {
+  .cta { padding-block: 32px 64px; }
+  .cta__card { border-radius: var(--r-24); }
+  .cta__copy { padding: 36px 24px 0; }
+  .cta__text { margin: 16px 0 28px; }
+  .cta__art { width: 86%; }
+}

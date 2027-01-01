@@ -1,0 +1,58 @@
+{%- comment -%}
+  Treatment / timeline cards (Figma: Homepage V2 › Treatment)
+  Draggable row; each illustration breathes gently on hover. Blocks: card.
+{%- endcomment -%}
+{{ 'myco-timeline.css' | asset_url | stylesheet_tag }}
+
+<section class="tl myco-section myco-section--clip" aria-label="{{ section.settings.label | escape }}">
+  <myco-row class="tl__row">
+    <div class="myco-row__scroller" tabindex="0" role="region" aria-label="{{ section.settings.label | escape }}">
+      <ol class="myco-row__track" role="list">
+        {%- for block in section.blocks -%}
+          <li class="tl__item" {{ block.shopify_attributes }} data-reveal="right" style="--d:{{ forloop.index0 | times: 0.1 }}">
+            <div class="tl__card">
+              <p class="myco-body-md myco-upper tl__eyebrow">{{ block.settings.eyebrow }}</p>
+              <h3 class="myco-h5 w-300 tl__title">{{ block.settings.title }}</h3>
+              <div class="tl__art">{% render 'myco-image', image: block.settings.image, fallback: block.settings.fallback, alt: '', class: 'tl__img', sizes: '300px' %}</div>
+            </div>
+            <p class="myco-body-lg myco-muted tl__desc">{{ block.settings.text }}</p>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </myco-row>
+</section>
+
+{% schema %}
+{
+  "name": "Timeline cards",
+  "tag": "div",
+  "class": "section-timeline",
+  "max_blocks": 10,
+  "settings": [ { "type": "text", "id": "label", "label": "Section label (screen readers)", "default": "Our story so far" } ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Treatment" },
+        { "type": "text", "id": "title", "label": "Title", "default": "The first bottle of MycoTea" },
+        { "type": "image_picker", "id": "image", "label": "Illustration" },
+        { "type": "text", "id": "fallback", "label": "Theme image", "default": "myco-i1.webp" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "We spent years developing a way to grow mycelium in liquid. That work led to two U.S." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Timeline cards",
+      "blocks": [
+        { "type": "card", "settings": { "title": "The first bottle of MycoTea", "fallback": "myco-i1.webp" } },
+        { "type": "card", "settings": { "title": "What we make today", "fallback": "myco-i2.webp" } },
+        { "type": "card", "settings": { "title": "The first bottle of MycoTea", "fallback": "myco-i3.webp" } },
+        { "type": "card", "settings": { "title": "The first bottle of MycoTea", "fallback": "myco-i1.webp" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

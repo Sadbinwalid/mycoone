@@ -1,0 +1,12 @@
+/* Timeline cards */
+.tl { background: #fff; padding-block: 120px 96px; }
+.tl__item { width: 392px; }
+.tl__card { height: 490px; border-radius: var(--r-16); background: var(--myco-card); padding: 20px; display: flex; flex-direction: column; color: var(--myco-text); overflow: hidden; }
+.tl__eyebrow { font-size: 14px; line-height: 22px; }
+.tl__title { margin-top: 6px; }
+.tl__art { flex: 1; display: grid; place-items: center; }
+.tl__img { width: 78%; height: auto; mix-blend-mode: multiply; transition: transform 1.4s var(--ease-out); }
+.tl__card:hover .tl__img { transform: scale(1.05) rotate(-2deg); }
+.tl__desc { margin-top: 16px; max-width: 360px; }
+@media (max-width: 1023px) { .tl { padding-block: 88px 72px; } .tl__item { width: 330px; } .tl__card { height: 420px; } }
+@media (max-width: 719px) { .tl { padding-block: 64px 48px; } .tl__item { width: min(78vw, 300px); } .tl__card { height: 380px; } }

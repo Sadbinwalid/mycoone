@@ -1,0 +1,123 @@
+{%- comment -%}
+  Footer (Figma: Homepage V2 › Footer)
+  Warm gradient with a slow drifting light, newsletter sign-up (Shopify customer form),
+  link columns (pick a menu, or type "Label | /url" lines), currency/country picker
+  (Shopify localization), and the logo band whose root shadows sway.
+  Blocks: links (column).
+{%- endcomment -%}
+{{ 'myco-footer.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'myco-mycelium.js' | asset_url }}" defer></script>
+<script src="{{ 'myco-shadow.js' | asset_url }}" defer></script>
+{%- assign s = section.settings -%}
+<footer class="ft" role="contentinfo">
+  <div class="ft__top">
+    {% render 'myco-image', image: s.bg, fallback: 'myco-footgrad.webp', class: 'myco-bg', alt: '' %}
+    <div class="ft__light" aria-hidden="true"></div>
+    <div class="myco-wrap ft__grid">
+      <div class="ft__brand">
+        <a href="{{ routes.root_url | default: '/' }}" class="ft__logo" aria-label="{{ shop.name | default: 'MycoOne' }}">
+          {% render 'myco-image', image: s.logo, fallback: 'myco-logo.webp', alt: '', width: 177, height: 50 %}
+        </a>
+        <p class="myco-body-md ft__about">{{ s.text }}</p>
+        <form method="post" action="{{ routes.root_url | default: '/' }}contact#ft-news" id="ft-news" accept-charset="UTF-8" class="ft__news">
+          <input type="hidden" name="form_type" value="customer"><input type="hidden" name="utf8" value="✓">
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label for="ft-email-{{ section.id }}" class="visually-hidden">Email</label>
+          <input id="ft-email-{{ section.id }}" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ s.newsletter_placeholder }}" class="myco-body-md">
+          <button type="submit" aria-label="Subscribe">{% render 'myco-icon', name: 'send' %}</button>
+        </form>
+        {%- if form.posted_successfully? -%}<p class="myco-body-sm ft__ok" role="status">Thanks for subscribing.</p>{%- endif -%}
+        <div class="ft__pay">
+          {%- if s.show_shop_payments and shop.enabled_payment_types.size > 0 -%}
+            <ul class="ft__pay-list" role="list">{%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}</ul>
+          {%- else -%}
+            {% render 'myco-image', image: s.payments, fallback: 'myco-pay.webp', alt: 'Accepted payments: American Express, Apple Pay, Diners Club, Discover, Google Pay, Mastercard, PayPal, Shop Pay, Visa', class: 'ft__pay-img' %}
+          {%- endif -%}
+        </div>
+      </div>
+
+      <nav class="ft__cols" aria-label="Footer">
+        {%- for block in section.blocks -%}
+          <div class="ft__col" {{ block.shopify_attributes }}>
+            <p class="ft__h myco-body-sm myco-upper">{{ block.settings.title }}</p>
+            <ul role="list">
+              {%- if block.settings.menu != blank -%}
+                {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}" class="myco-body-sm">{{ link.title }}</a></li>{%- endfor -%}
+              {%- else -%}
+                {%- assign rows = block.settings.links | newline_to_br | split: '<br />' -%}
+                {%- for r in rows -%}
+                  {%- assign parts = r | strip | split: '|' -%}
+                  {%- if parts[0] != blank -%}<li><a href="{{ parts[1] | strip | default: '#' }}" class="myco-body-sm">{{ parts[0] | strip }}</a></li>{%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            </ul>
+          </div>
+        {%- endfor -%}
+        <div class="ft__locale">
+          {%- if localization.available_countries.size > 1 -%}
+            <form method="post" action="{{ routes.root_url | default: '/' }}localization" class="ft__loc-form">
+              <input type="hidden" name="form_type" value="localization"><input type="hidden" name="_method" value="put">
+              <input type="hidden" name="return_to" value="{{ request.path }}">
+              {% render 'myco-icon', name: 'globe' %}
+              <label class="visually-hidden" for="ft-country">Country</label>
+              <select id="ft-country" name="country_code" class="myco-body-sm" onchange="this.form.submit()">
+                {%- for c in localization.available_countries -%}<option value="{{ c.iso_code }}"{% if c.iso_code == localization.country.iso_code %} selected{% endif %}>{{ c.currency.iso_code }} / {{ c.name }}</option>{%- endfor -%}
+              </select>
+              {% render 'myco-icon', name: 'chevron', size: 16 %}
+            </form>
+          {%- else -%}
+            <span class="ft__loc-static myco-body-sm">{% render 'myco-icon', name: 'globe' %}{{ s.locale_label }}{% render 'myco-icon', name: 'chevron', size: 16 %}</span>
+          {%- endif -%}
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <div class="ft__band">
+    <myco-shadow class="ft__band-bg" data-amp="28" data-freq="3" data-creep="l r t b" data-creep-color="24,38,9" data-creep-alpha=".45" data-creep-blur="3">
+      {% render 'myco-image', image: s.band_bg, fallback: 'myco-footband.webp', class: 'myco-bg', alt: '' %}
+    </myco-shadow>
+    <div class="ft__band-logo" data-reveal="fade">{% render 'myco-image', image: s.band_logo, fallback: 'myco-logoband.webp', alt: '', class: 'ft__band-img', sizes: '(min-width: 768px) 560px, 80vw' %}</div>
+    <p class="ft__copy myco-body-sm">{{ s.copyright }}</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "div",
+  "class": "section-footer",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo (white)" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Wherever you're going, whatever you're doing, we're here to bring a little more mushroom into your life." },
+    { "type": "text", "id": "newsletter_placeholder", "label": "Newsletter placeholder", "default": "Sign Up For Our Newsletter" },
+    { "type": "checkbox", "id": "show_shop_payments", "label": "Use the store's payment icons", "default": false },
+    { "type": "image_picker", "id": "payments", "label": "Payment icons image" },
+    { "type": "text", "id": "locale_label", "label": "Currency label (single market)", "default": "USD / United States" },
+    { "type": "text", "id": "copyright", "label": "Copyright", "default": "© 2026 Milamend Inc. All Rights Reserved." },
+    { "type": "image_picker", "id": "bg", "label": "Background" },
+    { "type": "image_picker", "id": "band_bg", "label": "Band background" },
+    { "type": "image_picker", "id": "band_logo", "label": "Band logo" }
+  ],
+  "blocks": [
+    {
+      "type": "links",
+      "name": "Link column",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "Menu" },
+        { "type": "textarea", "id": "links", "label": "Links when no menu is picked (one per line: Label | /url)" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "links", "settings": { "title": "Shop", "links": "ShroomPatch™ | /collections/all\nMycoTea® | /collections/all\nBundles | /collections/all\nClothing | /collections/all\nShop All | /collections/all" } },
+      { "type": "links", "settings": { "title": "Learn", "links": "How It Works | /pages/how-it-works\nMycelium & Science | /pages/science\nOur Story | /pages/about\nOur Impact | /pages/impact\nShop All | /collections/all" } },
+      { "type": "links", "settings": { "title": "Help", "links": "Privacy Policy | /policies/privacy-policy\nTerms of Service | /policies/terms-of-service\nRefund Policy | /policies/refund-policy" } },
+      { "type": "links", "settings": { "title": "Socials", "links": "Instagram | https://instagram.com\nTikTok | https://tiktok.com\nWhatsApp | https://whatsapp.com" } }
+    ]
+  }
+}
+{% endschema %}

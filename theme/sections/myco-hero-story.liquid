@@ -1,0 +1,170 @@
+{%- comment -%}
+  Hero + "Nature makes a mushroom" story (Figma: Homepage V2 › Hero, Section 2).
+  A sticky stage plays the intro once per session, then the reishi idles (looping clip).
+  Scrolling scrubs the mycelium overgrowth → burst into the colony; the stage then unpins
+  and white threads grow from the colony to the four trust points.
+  Engine: assets/myco-hero.js · styles: assets/myco-hero.css
+  Videos ship as theme assets; to serve them from Shopify Files instead, paste their URLs
+  in the "Media" settings (blank = theme asset).
+{%- endcomment -%}
+{{ 'myco-hero.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'myco-mycelium.js' | asset_url }}" defer></script>
+<script src="{{ 'myco-hero.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign s = section.settings
+  if s.video_intro != blank
+    assign v_intro = s.video_intro
+  else
+    assign v_intro = 'hero-intro.mp4' | asset_url
+  endif
+  if s.video_intro_mobile != blank
+    assign v_intro_m = s.video_intro_mobile
+  else
+    assign v_intro_m = 'hero-intro-m.mp4' | asset_url
+  endif
+  if s.video_ambient != blank
+    assign v_amb = s.video_ambient
+  else
+    assign v_amb = 'hero-ambient.mp4' | asset_url
+  endif
+  if s.video_ambient_mobile != blank
+    assign v_amb_m = s.video_ambient_mobile
+  else
+    assign v_amb_m = 'hero-ambient-m.mp4' | asset_url
+  endif
+  if s.video_grow != blank
+    assign v_grow = s.video_grow
+  else
+    assign v_grow = 'hero-grow.mp4' | asset_url
+  endif
+  if s.video_grow_mobile != blank
+    assign v_grow_m = s.video_grow_mobile
+  else
+    assign v_grow_m = 'hero-grow-m.mp4' | asset_url
+  endif
+  if s.video_burst != blank
+    assign v_burst = s.video_burst
+  else
+    assign v_burst = 'hero-burst.mp4' | asset_url
+  endif
+  if s.video_burst_mobile != blank
+    assign v_burst_m = s.video_burst_mobile
+  else
+    assign v_burst_m = 'hero-burst-m.mp4' | asset_url
+  endif
+-%}
+
+<section class="hs" aria-labelledby="hs-title-{{ section.id }}">
+  <myco-hero-story class="hs__root"
+    data-intro="{{ v_intro }}" data-intro-m="{{ v_intro_m }}"
+    data-amb="{{ v_amb }}" data-amb-m="{{ v_amb_m }}"
+    data-grow="{{ v_grow }}" data-grow-m="{{ v_grow_m }}"
+    data-burst="{{ v_burst }}" data-burst-m="{{ v_burst_m }}">
+    <div class="hs__track">
+      <div class="hs__stage">
+
+        {%- comment -%} Video space: 1920×1080 "plate", scaled to the viewport by JS {%- endcomment -%}
+        <div class="hs__plate" aria-hidden="true">
+          <div class="hs__page"><div class="hs__grad"></div></div>
+          <div class="hs__halo"></div>
+          <video class="hs__v hs__v--intro" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
+          <video class="hs__v hs__v--amb" muted playsinline loop preload="auto" disablepictureinpicture disableremoteplayback></video>
+          <video class="hs__v hs__v--grow" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
+          <video class="hs__v hs__v--burst" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
+        </div>
+
+        {%- comment -%} Shown instead of the videos with reduced motion {%- endcomment -%}
+        {% render 'myco-image', image: s.still_image, fallback: 'myco-mushroom.webp', alt: '', class: 'hs__still', width: 575, height: 506, loading: 'eager', sizes: '(min-width: 1024px) 40vw, 80vw' %}
+
+        <div class="hs__copy myco-wrap">
+          <div class="hs__copy-in">
+            <h1 class="hs__title myco-display w-500" id="hs-title-{{ section.id }}">{{ s.heading }}</h1>
+            <div class="hs__lede myco-body-lg">{{ s.text }}</div>
+            <p class="hs__tag myco-body-lg w-500">{{ s.tagline }}</p>
+            <div class="hs__visual" aria-hidden="true"></div>
+            <div class="hs__actions">
+              {%- if s.button_label != blank -%}{% render 'myco-button', label: s.button_label, url: s.button_url, style: 'light', size: 'lg' %}{%- endif -%}
+              {%- if s.button2_label != blank -%}{% render 'myco-button', label: s.button2_label, url: s.button2_url, style: 'outline-light', size: 'lg' %}{%- endif -%}
+            </div>
+          </div>
+        </div>
+
+        <div class="hs__s2">
+          <div class="hs__s2-box">
+            <div class="hs__s2-screen">
+              <div class="hs__s2-head">
+                <h2 class="hs__s2-title myco-title w-500">{{ s.s2_heading }}</h2>
+                <p class="hs__s2-sub myco-h5 w-400">{{ s.s2_text }}</p>
+              </div>
+              <div class="hs__slot">
+                {% render 'myco-image', image: s.colony_image, fallback: 'myco-colony.webp', alt: s.colony_alt, class: 'hs__colony', width: 485, height: 444, sizes: '(min-width: 1024px) 34vw, 70vw' %}
+              </div>
+            </div>
+            <canvas class="hs__threads" aria-hidden="true"></canvas>
+            <ul class="hs__trust" role="list">
+              {%- for block in section.blocks -%}
+                <li class="hs__node" style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
+                  <span class="hs__dot" aria-hidden="true"></span>
+                  <h3 class="myco-h7 w-500">{{ block.settings.title }}</h3>
+                  <p class="myco-body-sm">{{ block.settings.text }}</p>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        </div>
+
+        <button class="hs__skip myco-body-sm" type="button">Skip intro</button>
+      </div>
+    </div>
+  </myco-hero-story>
+</section>
+
+{% schema %}
+{
+  "name": "Hero story",
+  "tag": "div",
+  "class": "section-hero-story",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "header", "content": "Hero" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Nature was networking before it was cool" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Meet living mycelium, an extraordinary network of fungi and the inspiration behind a whole new way to mushroom.</p>" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Sip it. Stick it. Smooth it on. Make it yours." },
+    { "type": "text", "id": "button_label", "label": "Primary button", "default": "Find Your Myco" },
+    { "type": "url", "id": "button_url", "label": "Primary link", "default": "/collections/all" },
+    { "type": "text", "id": "button2_label", "label": "Secondary button", "default": "See What Makes Us Different" },
+    { "type": "url", "id": "button2_url", "label": "Secondary link", "default": "/pages/science" },
+    { "type": "header", "content": "Section 2" },
+    { "type": "textarea", "id": "s2_heading", "label": "Heading", "default": "Nature makes a mushroom. We bottle the part that made it." },
+    { "type": "textarea", "id": "s2_text", "label": "Side text", "default": "Living mycelium, before it ever becomes a mushroom." },
+    { "type": "image_picker", "id": "colony_image", "label": "Colony image", "info": "Transparent PNG/WebP, 970 × 888" },
+    { "type": "text", "id": "colony_alt", "label": "Colony alt text", "default": "A living mycelium colony" },
+    { "type": "image_picker", "id": "still_image", "label": "Reishi still (reduced motion)" },
+    { "type": "header", "content": "Media", "info": "Leave blank to use the theme's built-in clips." },
+    { "type": "text", "id": "video_intro", "label": "Intro video URL (desktop)" },
+    { "type": "text", "id": "video_intro_mobile", "label": "Intro video URL (mobile)" },
+    { "type": "text", "id": "video_ambient", "label": "Idle loop URL (desktop)" },
+    { "type": "text", "id": "video_ambient_mobile", "label": "Idle loop URL (mobile)" },
+    { "type": "text", "id": "video_grow", "label": "Growth scrub URL (desktop)" },
+    { "type": "text", "id": "video_grow_mobile", "label": "Growth scrub URL (mobile)" },
+    { "type": "text", "id": "video_burst", "label": "Burst scrub URL (desktop)" },
+    { "type": "text", "id": "video_burst_mobile", "label": "Burst scrub URL (mobile)" }
+  ],
+  "blocks": [
+    {
+      "type": "trust", "name": "Trust point",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Scientist Founded" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Created by two mycologists." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hero story", "blocks": [
+    { "type": "trust", "settings": { "title": "Scientist Founded", "text": "Created by two mycologists." } },
+    { "type": "trust", "settings": { "title": "Patented Innovation", "text": "Two U.S. beverage patents." } },
+    { "type": "trust", "settings": { "title": "A Decade of Discovery", "text": "Research dating back to 2014." } },
+    { "type": "trust", "settings": { "title": "Living Mycelium", "text": "A different approach to mushroom wellness." } }
+  ] }]
+}
+{% endschema %}

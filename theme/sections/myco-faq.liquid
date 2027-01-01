@@ -1,0 +1,71 @@
+{%- comment -%}
+  FAQ — "Mushroom Curious? Good." (Figma: Homepage V2 › FAQ)
+  Accordion (one open at a time, animated height) + a "Get the Scoop" card whose branch
+  shadows sway. Answers also go out as FAQPage structured data. Blocks: question.
+{%- endcomment -%}
+{{ 'myco-faq.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'myco-shadow.js' | asset_url }}" defer></script>
+{%- assign s = section.settings -%}
+<section class="fq myco-section" aria-labelledby="fq-title-{{ section.id }}">
+  <div class="myco-wrap fq__grid">
+    <div class="fq__side">
+      <h2 id="fq-title-{{ section.id }}" class="myco-title w-300 myco-on-light" data-reveal>{{ s.heading | newline_to_br }}</h2>
+      <div class="fq__card" data-reveal style="--d:.1">
+        <myco-shadow data-amp="16" data-freq="2.4">{% render 'myco-image', image: s.card_bg, fallback: 'myco-faqcard.webp', class: 'myco-bg', alt: '' %}</myco-shadow>
+        <p class="myco-h6 w-300 fq__card-title">{{ s.card_heading }}</p>
+        {% render 'myco-button', label: s.button_label, url: s.button_url, style: 'outline-dark', arrow: true %}
+      </div>
+    </div>
+    <myco-accordion class="fq__list" data-single>
+      {%- for block in section.blocks -%}
+        <details class="fq__item myco-acc" {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %} data-reveal style="--d:{{ forloop.index0 | times: 0.06 }}">
+          <summary class="fq__q myco-h7">{{ block.settings.question }}{% render 'myco-icon', name: 'faq' %}</summary>
+          <div class="myco-acc__body"><div class="fq__a myco-body-md myco-rte">{{ block.settings.answer }}</div></div>
+        </details>
+      {%- endfor -%}
+    </myco-accordion>
+  </div>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for block in section.blocks -%}{"@type":"Question","name":{{ block.settings.question | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.answer | strip_html | json }}}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "div",
+  "class": "section-faq",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Mushroom Curious?\nGood." },
+    { "type": "text", "id": "card_heading", "label": "Card heading", "default": "You've got questions. We've got scientists." },
+    { "type": "text", "id": "button_label", "label": "Card button", "default": "Get the Scoop" },
+    { "type": "url", "id": "button_url", "label": "Card link", "default": "/collections/all" },
+    { "type": "image_picker", "id": "card_bg", "label": "Card background" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "What's mycelium?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Mycelium is the root-like network of a fungus — the living part that grows before a mushroom ever appears.</p>" },
+        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        { "type": "question", "settings": { "question": "What's mycelium?" } },
+        { "type": "question", "settings": { "question": "What makes our products different?", "open": true, "answer": "<p>The CRO & UX audit runs on your first scan, so you get findings straight away. Behavioral insights need visitor data first and appear once enough has been collected.</p>" } },
+        { "type": "question", "settings": { "question": "How do you get started?" } },
+        { "type": "question", "settings": { "question": "My store is password-protected. Can Frictio scan it?" } },
+        { "type": "question", "settings": { "question": "Does Frictio change anything in my store?" } },
+        { "type": "question", "settings": { "question": "Is there a free plan?" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

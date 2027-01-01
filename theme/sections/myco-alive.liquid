@@ -1,0 +1,89 @@
+{%- comment -%}
+  "Alive and Kicking." (Figma: Homepage V2 › Alive)
+  Dark living background (sway + creeping threads) behind a large glass panel. The
+  mycelium puff floats; annotation lines draw in when the panel enters the view.
+  Blocks: note (eyebrow, text, side left/right).
+{%- endcomment -%}
+{{ 'myco-alive.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'myco-mycelium.js' | asset_url }}" defer></script>
+<script src="{{ 'myco-shadow.js' | asset_url }}" defer></script>
+
+<section class="al myco-section myco-section--clip" aria-labelledby="al-title-{{ section.id }}">
+  <myco-shadow class="al__bg" data-amp="24" data-freq="2.8" data-creep="l r b t" data-creep-color="22,36,8" data-creep-alpha=".55" data-creep-blur="4">
+    {% render 'myco-image', image: section.settings.bg, fallback: 'myco-alivebg.webp', class: 'myco-bg', alt: '' %}
+  </myco-shadow>
+
+  <div class="myco-wrap">
+    <div class="al__panel myco-glass" data-reveal="scale">
+      <div class="al__copy">
+        <h2 id="al-title-{{ section.id }}" class="myco-title w-300">{{ section.settings.heading }}</h2>
+        <p class="myco-body-lg">{{ section.settings.text }}</p>
+        {% render 'myco-button', label: section.settings.button_label, url: section.settings.button_url, style: 'glass' %}
+      </div>
+
+      <div class="al__chip">
+        <span class="al__chip-tag myco-body-xs myco-upper">{{ section.settings.chip_tag }}</span>
+        <span class="myco-body-sm al__chip-text">{{ section.settings.chip_text }}</span>
+        <span class="al__chip-stat myco-body-md">{% render 'myco-icon', name: 'arrow-up', size: 16 %}{{ section.settings.chip_stat }}</span>
+      </div>
+
+      <div class="al__visual">
+        <myco-float class="al__puff" data-amp="9" data-rot="4" data-mouse="14">
+          {% render 'myco-image', image: section.settings.image, fallback: 'myco-alivepuff.webp', alt: section.settings.image_alt, class: 'al__puff-img', sizes: '320px' %}
+        </myco-float>
+        <ul class="al__notes" role="list">
+          {%- for block in section.blocks -%}
+            <li class="al__note al__note--{{ forloop.index }} al__note--{{ block.settings.side }}" {{ block.shopify_attributes }} style="--d:{{ forloop.index0 | times: 0.15 | plus: 0.3 }}">
+              <p class="myco-body-xs myco-upper al__note-k">{{ block.settings.title }}</p>
+              <p class="myco-body-xs al__note-v">{{ block.settings.text }}</p>
+              <i class="al__line" aria-hidden="true"></i>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Alive panel",
+  "tag": "div",
+  "class": "section-alive",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Alive and Kicking." },
+    { "type": "text", "id": "text", "label": "Text", "default": "Meet our pioneering living mycelium innovations." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Discover the Living Difference" },
+    { "type": "url", "id": "button_url", "label": "Link", "default": "/collections/all" },
+    { "type": "image_picker", "id": "image", "label": "Mycelium image (cut-out)" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Living mycelium" },
+    { "type": "image_picker", "id": "bg", "label": "Background image" },
+    { "type": "header", "content": "Ingredient chip" },
+    { "type": "text", "id": "chip_tag", "label": "Ingredient", "default": "Cordyceps" },
+    { "type": "text", "id": "chip_text", "label": "Benefit", "default": "supports natural energy & endurance" },
+    { "type": "text", "id": "chip_stat", "label": "Stat", "default": "stamina" }
+  ],
+  "blocks": [
+    {
+      "type": "note",
+      "name": "Annotation",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "The Living Network" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "select", "id": "side", "label": "Side", "default": "left", "options": [ { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ] }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Alive panel",
+      "blocks": [
+        { "type": "note", "settings": { "title": "The Living Network", "side": "left", "text": "The heart of every MycoOne formula. Living mycelium is the root-like network of the mushroom — rich in beta-glucans and natural compounds that support immunity." } },
+        { "type": "note", "settings": { "title": "Immune Support, Naturally", "side": "left", "text": "One of the most researched functional mushrooms, Turkey Tail is packed with polysaccharides (PSK & PSP) that nourish gut health" } },
+        { "type": "note", "settings": { "title": "Organic Yerba Mate", "side": "right", "text": "A naturally caffeinated botanical ingredient that brings a refreshing lift to your active morning routine." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

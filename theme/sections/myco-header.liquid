@@ -1,0 +1,90 @@
+{{ 'myco-header.css' | asset_url | stylesheet_tag }}
+
+<myco-header class="myco-header">
+  {%- if section.settings.announcement != blank -%}
+    <div class="myco-header__bar myco-body-sm">
+      <p>{{ section.settings.announcement }}</p>
+    </div>
+  {%- endif -%}
+
+  <div class="myco-header__nav myco-wrap">
+    <a class="myco-header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }} home">
+      {% render 'myco-image', image: section.settings.logo, fallback: 'myco-logo.webp', alt: shop.name, width: 177, height: 50, loading: 'eager', sizes: '177px' %}
+    </a>
+
+    <nav class="myco-header__menu" aria-label="Main">
+      <ul>
+        {%- for block in section.blocks -%}
+          {%- assign children = block.settings.children | newline_to_br | split: '<br />' -%}
+          <li class="myco-header__item{% if block.settings.children != blank %} has-children{% endif %}" {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.url }}" class="myco-body-md">
+              {{ block.settings.label }}
+              {%- if block.settings.children != blank %}{% render 'myco-icon', name: 'chevron' %}{% endif -%}
+            </a>
+            {%- if block.settings.children != blank -%}
+              <ul class="myco-header__drop">
+                {%- for c in children -%}
+                  {%- assign parts = c | strip | split: '|' -%}
+                  {%- if parts[0] != blank -%}<li><a href="{{ parts[1] | strip | default: '#' }}">{{ parts[0] | strip }}</a></li>{%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="myco-header__icons">
+      <a href="{{ routes.search_url }}" aria-label="Search">{% render 'myco-icon', name: 'search' %}</a>
+      <a href="{{ routes.account_url }}" aria-label="Account" class="hide-mobile">{% render 'myco-icon', name: 'user' %}</a>
+      <a href="{{ routes.cart_url }}" aria-label="Cart">{% render 'myco-icon', name: 'cart' %}</a>
+      <button class="myco-header__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="MycoMenu" data-menu-toggle>
+        {% render 'myco-icon', name: 'menu' %}{% render 'myco-icon', name: 'close' %}
+      </button>
+    </div>
+  </div>
+
+  <div class="myco-header__drawer" id="MycoMenu" data-menu>
+    <ul class="myco-wrap">
+      {%- for block in section.blocks -%}
+        <li><a class="myco-h5 w-400" href="{{ block.settings.url }}">{{ block.settings.label }}</a>
+          {%- if block.settings.children != blank -%}
+            {%- assign children = block.settings.children | newline_to_br | split: '<br />' -%}
+            <ul>{%- for c in children -%}{%- assign parts = c | strip | split: '|' -%}{%- if parts[0] != blank -%}<li><a class="myco-body-lg" href="{{ parts[1] | strip | default: '#' }}">{{ parts[0] | strip }}</a></li>{%- endif -%}{%- endfor -%}</ul>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+      <li><a class="myco-h5 w-400" href="{{ routes.account_url }}">Account</a></li>
+    </ul>
+  </div>
+</myco-header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "text", "id": "announcement", "label": "Announcement", "default": "Free Shipping $45+ ❤️ 100% Happiness Guarantee" },
+    { "type": "image_picker", "id": "logo", "label": "Logo (white)" }
+  ],
+  "blocks": [
+    {
+      "type": "link", "name": "Menu item",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shop" },
+        { "type": "url", "id": "url", "label": "Link" },
+        { "type": "textarea", "id": "children", "label": "Dropdown links", "info": "One per line: Label | /url" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Header",
+    "blocks": [
+      { "type": "link", "settings": { "label": "Shop", "url": "/collections/all", "children": "MycoTea | /collections/mycotea\nShroomPatch | /collections/shroompatch\nMycoMask | /collections/mycomask\nBundles | /collections/bundles\nShop All | /collections/all" } },
+      { "type": "link", "settings": { "label": "Mycelium & Science", "url": "/pages/science" } },
+      { "type": "link", "settings": { "label": "Our Story", "url": "/pages/our-story", "children": "About Us | /pages/our-story\nOur Impact | /pages/impact" } },
+      { "type": "link", "settings": { "label": "Help", "url": "/pages/help", "children": "FAQ | /pages/faq\nContact | /pages/contact\nShipping & Returns | /policies/refund-policy" } }
+    ]
+  }]
+}
+{% endschema %}

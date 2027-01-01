@@ -1,0 +1,9 @@
+/* Founders */
+.fo { position: relative; background: #f3dcc0; padding-top: 120px; text-align: center; }
+.fo__wrap { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+.fo__text { max-width: 760px; margin-top: 24px; }
+.fo__cta { margin-top: 32px; }
+.fo__photo { position: relative; z-index: 1; width: min(920px, 92vw); margin: 40px auto -40px; }
+.fo__img { width: 100%; height: auto; }
+@media (max-width: 1023px) { .fo { padding-top: 88px; } .fo__text { max-width: 600px; } }
+@media (max-width: 719px) { .fo { padding-top: 64px; } .fo__text { margin-top: 16px; } .fo__cta { margin-top: 24px; } .fo__photo { width: 120vw; margin-left: -10vw; } }

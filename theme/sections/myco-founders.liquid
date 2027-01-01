@@ -1,0 +1,40 @@
+{%- comment -%}
+  "Two Guys Walk Into a Lab..." (Figma: Homepage V2 › Founders)
+  Living background (branch shadows sway, threads creep in from the edges); the founders'
+  photo rises into place as the section scrolls.
+{%- endcomment -%}
+{{ 'myco-founders.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'myco-mycelium.js' | asset_url }}" defer></script>
+<script src="{{ 'myco-shadow.js' | asset_url }}" defer></script>
+{%- assign s = section.settings -%}
+<section class="fo myco-section--clip" aria-labelledby="fo-title-{{ section.id }}">
+  <myco-shadow class="fo__bg" data-amp="22" data-freq="2.6" data-creep="l r t" data-creep-color="72,58,36" data-creep-alpha=".22" data-creep-blur="4">
+    {% render 'myco-image', image: s.bg, fallback: 'myco-foundersbg.webp', class: 'myco-bg', alt: '' %}
+  </myco-shadow>
+  <div class="myco-wrap fo__wrap">
+    <h2 id="fo-title-{{ section.id }}" class="myco-title w-300 myco-on-light" data-reveal>{{ s.heading }}</h2>
+    <div class="fo__text myco-body-md myco-rte myco-muted" data-reveal style="--d:.1">{{ s.text }}</div>
+    <div class="fo__cta" data-reveal style="--d:.2">{% render 'myco-button', label: s.button_label, url: s.button_url, style: 'dark', arrow: true %}</div>
+  </div>
+  <myco-parallax class="fo__photo" data-speed="-60">
+    <div data-reveal="fade">{% render 'myco-image', image: s.image, fallback: 'myco-founders.webp', alt: s.image_alt, class: 'fo__img', sizes: '(min-width: 1024px) 920px, 100vw' %}</div>
+  </myco-parallax>
+</section>
+
+{% schema %}
+{
+  "name": "Founders",
+  "tag": "div",
+  "class": "section-founders",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Two Guys Walk Into a Lab..." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Meet Alfred and Giuliano. Two mycologists with a healthy obsession with fungi and a nagging question: Why weren't we doing more with them?</p><p>What began with growing fungi in a spare room turned into years of research, experimentation, and invention. Two U.S. beverage patents later, they're still exploring what's possible.</p><p>Scientists by profession. Mushroom nerds by choice. Founders of MycoOne. Good thing curiosity got the better of them.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Meet The OG Shroom Squad" },
+    { "type": "url", "id": "button_url", "label": "Link", "default": "/collections/all" },
+    { "type": "image_picker", "id": "image", "label": "Founders photo (cut-out)" },
+    { "type": "text", "id": "image_alt", "label": "Photo alt text", "default": "Founders Alfred and Giuliano" },
+    { "type": "image_picker", "id": "bg", "label": "Background image" }
+  ],
+  "presets": [ { "name": "Founders" } ]
+}
+{% endschema %}

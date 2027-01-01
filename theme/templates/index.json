@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "hero": { "type": "myco-hero-story" },
+    "products": { "type": "myco-product-carousel" },
+    "vibe": { "type": "myco-vibe" },
+    "alive": { "type": "myco-alive" },
+    "process": { "type": "myco-process" },
+    "science": {
+      "type": "myco-image-text",
+      "settings": {
+        "heading": "Most Mushroom Drinks Start With Powder. We Start With Life.",
+        "subheading": "Meet the living side of mushrooms.",
+        "text": "<p>Ever heard of mycelium? It's the remarkable network of threadlike structures that makes up much of a fungus.</p><p>While many mushroom products are made with dried powders, we take a different approach. We grow our own living mycelium.</p><p>For MycoTea, we developed patented technology to cultivate mycelium in a liquid environment, creating a refreshingly different kind of mushroom beverage.</p><p>And we didn't stop there.</p><p>From the tea you sip to the face mask you smooth on, we're finding new ways to bring living mycelium into your everyday life.</p><p>That's what makes MycoOne different.</p><p>And we're just getting started.</p>",
+        "button_label": "Discover Our Science",
+        "button_style": "dark",
+        "fallback": "myco-lifewoman.webp",
+        "image_alt": "Mycelium threads glowing through a woman's profile",
+        "image_side": "right",
+        "size": "tall"
+      }
+    },
+    "good-stuff": { "type": "myco-good-stuff" },
+    "testimonials": { "type": "myco-testimonials" },
+    "together": { "type": "myco-image-text" },
+    "founders": { "type": "myco-founders" },
+    "timeline": { "type": "myco-timeline" },
+    "ugc": { "type": "myco-ugc" },
+    "cta": { "type": "myco-cta-banner" },
+    "faq": { "type": "myco-faq" }
+  },
+  "order": ["hero", "products", "vibe", "alive", "process", "science", "good-stuff", "testimonials", "together", "founders", "timeline", "ugc", "cta", "faq"]
+}

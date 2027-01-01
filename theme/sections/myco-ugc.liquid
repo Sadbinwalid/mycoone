@@ -1,0 +1,95 @@
+{%- comment -%}
+  "Shrooms in the Wild." UGC wall (Figma: Homepage V2 › UGC)
+  Tiles fan out from the centre as they enter, the centre tile is larger; the strip drifts
+  with the cursor on desktop and scrolls/snaps on touch. A tile can play a short muted
+  video (Shopify-hosted URL) over its poster image. Blocks: tile.
+{%- endcomment -%}
+{{ 'myco-ugc.css' | asset_url | stylesheet_tag }}
+
+<section class="ug myco-section myco-section--clip" aria-labelledby="ug-title-{{ section.id }}">
+  <div class="myco-wrap">
+    <div class="myco-head myco-head--center">
+      <div class="myco-head__text">
+        <h2 id="ug-title-{{ section.id }}" class="myco-title w-300 myco-on-light" data-reveal>{{ section.settings.heading }}</h2>
+        <div class="myco-body-md myco-muted myco-rte ug__text" data-reveal style="--d:.1">{{ section.settings.text }}</div>
+        {%- if section.settings.hashtag != blank -%}
+          <a class="ug__tag myco-body-md w-600" href="{{ section.settings.hashtag_url | default: '#' }}" data-reveal style="--d:.15">{{ section.settings.hashtag }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <myco-row class="ug__row">
+    <div class="myco-row__scroller" tabindex="0" role="region" aria-label="{{ section.settings.heading | escape }}">
+      <ul class="myco-row__track ug__track" role="list">
+        {%- assign mid = section.blocks.size | divided_by: 2 | floor -%}
+        {%- for block in section.blocks -%}
+          {%- assign off = forloop.index0 | minus: mid | abs -%}
+          <li class="ug__tile{% if forloop.index0 == mid %} is-mid{% endif %}" {{ block.shopify_attributes }} data-reveal="scale" style="--d:{{ off | times: 0.12 }}">
+            {% render 'myco-image', image: block.settings.image, fallback: block.settings.fallback, alt: block.settings.alt, class: 'ug__img', sizes: '374px' %}
+            {%- if block.settings.video != blank -%}
+              <video class="ug__vid" src="{{ block.settings.video }}" muted loop playsinline preload="none" aria-hidden="true"></video>
+            {%- endif -%}
+            {%- if block.settings.caption != blank -%}
+              <span class="ug__chip myco-body-md"><span class="ug__chip-ic">{% render 'myco-icon', name: 'message', size: 20 %}</span>{{ block.settings.caption }}</span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </myco-row>
+
+  <div class="ug__cta" data-reveal>{% render 'myco-button', label: section.settings.button_label, url: section.settings.button_url, style: 'outline-dark', arrow: true %}</div>
+</section>
+
+<script>
+  /* play tile videos only while on screen (and never with reduced motion) */
+  (() => {
+    const root = document.currentScript.previousElementSibling, vids = root.querySelectorAll('.ug__vid');
+    if (!vids.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .4 });
+    vids.forEach(v => io.observe(v));
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "UGC wall",
+  "tag": "div",
+  "class": "section-ugc",
+  "max_blocks": 9,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shrooms in the Wild." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Morning rituals. Midday moments. Weekend adventures. Whatever real life looks like for you, we want to see it.</p><p>Show us how you MycoOne.</p>" },
+    { "type": "text", "id": "hashtag", "label": "Hashtag", "default": "#MyMycoMoment" },
+    { "type": "url", "id": "hashtag_url", "label": "Hashtag link" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Join the Shroom Squad" },
+    { "type": "url", "id": "button_url", "label": "Link", "default": "/collections/all" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image / video poster" },
+        { "type": "text", "id": "fallback", "label": "Theme image", "default": "myco-u1.webp" },
+        { "type": "text", "id": "alt", "label": "Alt text", "default": "A customer with MycoOne" },
+        { "type": "url", "id": "video", "label": "Video URL (mp4, optional)" },
+        { "type": "text", "id": "caption", "label": "Caption", "default": "Morning rituals. Midday moments." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "UGC wall",
+      "blocks": [
+        { "type": "tile", "settings": { "fallback": "myco-u1.webp" } },
+        { "type": "tile", "settings": { "fallback": "myco-u2.webp" } },
+        { "type": "tile", "settings": { "fallback": "myco-u3.webp", "caption": "" } },
+        { "type": "tile", "settings": { "fallback": "myco-u4.webp" } },
+        { "type": "tile", "settings": { "fallback": "myco-u5.webp" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

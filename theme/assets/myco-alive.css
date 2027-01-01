@@ -1,0 +1,68 @@
+/* Alive panel — "Alive and Kicking." */
+.al { background: #1d1611; color: #fff; padding-block: 80px; }
+.al .myco-wrap { position: relative; z-index: 1; }
+.al__panel {
+  position: relative; min-height: 518px; border-radius: var(--r-24); padding: 56px;
+  background: rgba(30, 22, 16, .34); -webkit-backdrop-filter: blur(25px); backdrop-filter: blur(25px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+.al__copy { max-width: 360px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.al__copy .myco-btn { margin-top: 24px; }
+
+.al__chip {
+  position: absolute; left: 56px; bottom: 48px; display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: var(--r-12); border: 1px solid rgba(255, 255, 255, .14);
+}
+.al__chip-tag { height: 24px; padding: 0 10px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, .6); display: inline-flex; align-items: center; }
+.al__chip-text { max-width: 140px; line-height: 18px; color: rgba(255, 255, 255, .85); }
+.al__chip-stat { display: inline-flex; align-items: center; gap: 4px; }
+
+/* visual: puff + three annotations (desktop coordinates are the Figma panel's) */
+.al__visual { position: absolute; inset: 0; pointer-events: none; }
+.al__puff { position: absolute; left: calc(70% - 150px); top: 100px; width: 300px; pointer-events: auto; }
+.al__puff-img { width: 100%; filter: drop-shadow(0 0 40px rgba(255, 246, 232, .18)); }
+.al__note { position: absolute; width: 230px; }
+.al__note-k { color: #fff; margin-bottom: 4px; }
+.al__note-v { color: rgba(255, 255, 255, .78); }
+.al__note--left { text-align: right; }
+.al__note--1 { left: calc(70% - 470px); top: 96px; }
+.al__note--2 { left: calc(70% - 470px); top: 318px; }
+.al__note--3 { left: calc(70% + 175px); top: 318px; width: 200px; }
+/* dotted leader lines draw from the text to the puff */
+.al__line { position: absolute; top: 26px; height: 0; width: 72px; border-top: 1px dashed rgba(255, 255, 255, .5); transform: scaleX(0); transition: transform 1s var(--ease-out) calc(var(--d, 0) * 1s + .4s); }
+.al__note--left .al__line { left: 100%; margin-left: 10px; transform-origin: left; }
+.al__note--right .al__line { right: 100%; margin-right: 10px; width: 40px; transform-origin: right; }
+.js .al__note { opacity: 0; translate: 0 10px; transition: opacity .9s var(--ease-soft) calc(var(--d, 0) * 1s), translate .9s var(--ease-soft) calc(var(--d, 0) * 1s); }
+.al__panel.is-in .al__note { opacity: 1; translate: 0 0; }
+.al__panel.is-in .al__line { transform: scaleX(1); }
+
+@media (max-width: 1279px) {
+  .al__puff { left: calc(68% - 130px); width: 260px; top: 120px; }
+  .al__note--1, .al__note--2 { left: calc(68% - 420px); width: 200px; }
+  .al__note--3 { left: calc(68% + 150px); width: 170px; }
+}
+@media (max-width: 1023px) {
+  .al { padding-block: 64px; }
+  .al__panel { padding: 40px; min-height: 0; display: flex; flex-direction: column; gap: 32px; }
+  .al__copy { max-width: 520px; }
+  .al__chip { position: static; align-self: flex-start; }
+  .al__visual { position: relative; inset: auto; display: grid; grid-template-columns: 1fr 260px 1fr; align-items: center; gap: 20px; order: 2; }
+  .al__puff { position: relative; left: auto; top: auto; width: 260px; grid-column: 2; grid-row: 1 / span 2; }
+  .al__notes { display: contents; }
+  .al__note { position: relative; left: auto !important; top: auto; width: auto !important; }
+  .al__note--1 { grid-column: 1; grid-row: 1; }
+  .al__note--2 { grid-column: 1; grid-row: 2; }
+  .al__note--3 { grid-column: 3; grid-row: 1 / span 2; }
+  .al__line { width: 24px; }
+  .al__note--right .al__line { width: 24px; }
+}
+@media (max-width: 719px) {
+  .al { padding-block: 48px; }
+  .al__panel { padding: 28px 20px; border-radius: var(--r-16); }
+  .al__copy .myco-btn { margin-top: 8px; }
+  .al__visual { grid-template-columns: 1fr; gap: 16px; }
+  .al__puff { grid-column: 1; grid-row: auto; width: 200px; justify-self: center; }
+  .al__note, .al__note--left { grid-column: 1 !important; grid-row: auto !important; text-align: left; padding-left: 14px; border-left: 1px dashed rgba(255, 255, 255, .4); }
+  .al__line { display: none; }
+  .al__chip { order: 3; flex-wrap: wrap; }
+}

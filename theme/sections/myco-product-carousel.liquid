@@ -1,0 +1,88 @@
+{%- comment -%}
+  "How Do You Take Your Mushrooms?" (Figma: Homepage V2 › Section 3)
+  Glass product cards over a living background (shadow sway). A mycelium thread from the
+  hero colony grows down into the section as it scrolls in. The row drags, scrolls by key
+  and drifts slightly against the page scroll on desktop.
+  Blocks: product (name, image, title, text, button).
+{%- endcomment -%}
+{{ 'myco-product-carousel.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'myco-mycelium.js' | asset_url }}" defer></script>
+<script src="{{ 'myco-shadow.js' | asset_url }}" defer></script>
+
+<section class="pc myco-section myco-section--clip" aria-labelledby="pc-title-{{ section.id }}">
+  <myco-shadow class="pc__bg" data-amp="22" data-freq="2.6">
+    {% render 'myco-image', image: section.settings.bg, fallback: 'myco-s3bg.webp', class: 'myco-bg', alt: '' %}
+  </myco-shadow>
+  <div class="pc__fade" aria-hidden="true"></div>
+  {%- if section.settings.thread -%}<myco-thread class="pc__thread" aria-hidden="true"></myco-thread>{%- endif -%}
+
+  <div class="myco-wrap">
+    <div class="myco-head myco-head--center pc__head">
+      <div class="myco-head__text">
+        <h2 id="pc-title-{{ section.id }}" class="myco-title-xl w-400 myco-on-dark" data-reveal>{{ section.settings.heading | newline_to_br }}</h2>
+        <p class="myco-body-lg myco-on-dark" data-reveal style="--d:.1">{{ section.settings.text }}</p>
+      </div>
+    </div>
+  </div>
+
+  <myco-row class="pc__row" data-drift="70">
+    <div class="myco-row__scroller" tabindex="0" role="region" aria-label="{{ section.settings.heading | strip_newlines | escape }}">
+      <ul class="myco-row__track" role="list">
+        {%- for block in section.blocks -%}
+          <li class="pc__card myco-glass myco-lit" {{ block.shopify_attributes }} data-reveal="right" style="--d:{{ forloop.index0 | times: 0.1 }}">
+            <h3 class="pc__name myco-h5 w-400">{{ block.settings.name }}</h3>
+            <div class="pc__media">
+              {% render 'myco-image', image: block.settings.image, fallback: block.settings.fallback, alt: block.settings.name, class: 'pc__img', sizes: '(min-width: 768px) 360px, 80vw' %}
+            </div>
+            <div class="pc__body">
+              <p class="pc__title myco-h7 w-500">{{ block.settings.title }}</p>
+              <div class="pc__text myco-body-sm myco-rte">{{ block.settings.text }}</div>
+            </div>
+            {% render 'myco-button', label: block.settings.button_label, url: block.settings.button_url, style: 'glass', class: 'pc__btn' %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </myco-row>
+</section>
+
+{% schema %}
+{
+  "name": "Product carousel",
+  "tag": "div",
+  "class": "section-product-carousel",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "How Do You Take Your Mushrooms?" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Not a fan of complicated wellness routines? Neither are we. Meet two refreshingly simple ways to make mushrooms part of your day." },
+    { "type": "image_picker", "id": "bg", "label": "Background image" },
+    { "type": "checkbox", "id": "thread", "label": "Mycelium thread from the hero", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product card",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "MycoTea" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "fallback", "label": "Theme image (used when no image is picked)", "default": "myco-p1.webp" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Not Your Average Cup of Tea." },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Made with living mycelium grown using our patented technology.</p>" },
+        { "type": "text", "id": "button_label", "label": "Button", "default": "Shop MycoTea" },
+        { "type": "url", "id": "button_url", "label": "Link", "default": "/collections/all" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product carousel",
+      "blocks": [
+        { "type": "product", "settings": { "name": "MycoTea", "fallback": "myco-p1.webp", "title": "Not Your Average Cup of Tea.", "text": "<p>Made with living mycelium grown using our patented technology. Not your typical powdered mushroom drink.</p><p>Delicious to drink. Ridiculously easy to enjoy.</p><p>Just open and sip.</p>", "button_label": "Shop MycoTea" } },
+        { "type": "product", "settings": { "name": "ShroomPatch", "fallback": "myco-p2.webp", "title": "Wellness That Sticks.", "text": "<p>Meet our innovative mushroom-based patches.</p><p>Peel. Stick. Get on with your day.</p>", "button_label": "Shop Patches" } },
+        { "type": "product", "settings": { "name": "MycoMask", "fallback": "myco-p3.webp", "title": "Put Your Best Fungi Forward.", "text": "<p>Meet the living side of skincare. Our cooling, rinse-off hydrogel face mask is made with living mycelium.</p><p>A refreshingly different way to give your skin a little love.</p><p>Smooth on. Rinse off. Hello, fresh face.</p>", "button_label": "Shop MycoMask" } },
+        { "type": "product", "settings": { "name": "Bundles", "fallback": "myco-p1.webp", "title": "The More, the Merrier.", "text": "<p>Can't decide? Good news. You don't have to.</p><p>Meet our favorite mushroom combinations.</p>", "button_label": "Shop Bundles" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

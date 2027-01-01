@@ -1,0 +1,212 @@
+/* ==========================================================================
+   MycoOne — base
+   Tokens mirror the Figma local styles (Inter Tight; "Heading New" ramp, Body ramp)
+   and colour variables. Sections add their own file: myco-<section>.css
+   Breakpoints: ≥1280 desktop · 1024–1279 small desktop · 720–1023 tablet · <720 mobile
+   ========================================================================== */
+
+:root {
+  /* colour (Figma variables) */
+  --myco-red: #841d0a;            /* gradient start */
+  --myco-cream: #f3c180;          /* gradient end */
+  --myco-text: #34150c;           /* brand-secondary 2: headings on light */
+  --myco-body: #2d1e1a;
+  --myco-mahogany: #522012;       /* Dark Mahogany: buttons, links */
+  --myco-brown: #624a36;
+  --myco-ink: #2c1d11;
+  --myco-card: #f4f4f4;
+  --myco-star: #501508;
+  --myco-mahogany-soft: #fef8f6;
+  --myco-footer-text: #f3f3f3;
+  --myco-white: #fff;
+
+  /* type */
+  --myco-font: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* layout */
+  --myco-max: 1440px;
+  --myco-pad: 112px;              /* section side padding */
+  --myco-sec-y: 120px;            /* section top/bottom padding */
+  --myco-gap: 20px;               /* card gutter */
+  --myco-header-h: 120px;         /* announcement 40 + nav 80 */
+
+  /* radius tokens */
+  --r-8: 8px; --r-12: 12px; --r-16: 16px; --r-24: 24px; --r-32: 32px; --r-pill: 48px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.16, .84, .24, 1);
+  --ease-soft: cubic-bezier(.2, .7, .2, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+}
+@media (max-width: 1279px) { :root { --myco-pad: 64px; --myco-sec-y: 104px; } }
+@media (max-width: 1023px) { :root { --myco-pad: 40px; --myco-sec-y: 80px; --myco-gap: 16px; --myco-header-h: 108px; } }
+@media (max-width: 719px)  { :root { --myco-pad: 20px; --myco-sec-y: 64px; --myco-gap: 12px; --myco-header-h: 100px; } }
+
+/* ---------- reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; overflow-x: clip;
+  font-family: var(--myco-font); font-size: 16px; line-height: 24px; color: var(--myco-body);
+  background: #fff; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, h4, h5, h6, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, video, canvas, svg { display: block; max-width: 100%; }
+img { height: auto; user-select: none; -webkit-user-drag: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+.myco-skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: #fff; color: var(--myco-text); }
+.myco-skip:focus { top: 12px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#main:focus { outline: none; }
+
+/* ---------- layout ---------- */
+.myco-wrap { width: 100%; max-width: var(--myco-max); margin-inline: auto; padding-inline: var(--myco-pad); }
+.myco-section { position: relative; padding-block: var(--myco-sec-y); }
+.myco-section--clip { overflow: clip; }
+.myco-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+/* ---------- type ramp (Figma "Heading New" + Body) ----------
+   Roles pick an existing style per breakpoint; nothing outside the ramp is used. */
+.myco-display  { font-size: 64px; line-height: 72px; letter-spacing: -3px; }   /* H1 */
+.myco-title-xl { font-size: 56px; line-height: 64px; letter-spacing: -3px; }   /* H2 */
+.myco-title    { font-size: 48px; line-height: 56px; letter-spacing: -3px; }   /* H3 */
+.myco-h4       { font-size: 36px; line-height: 44px; letter-spacing: -1px; }
+.myco-h5       { font-size: 28px; line-height: 36px; letter-spacing: -1px; }
+.myco-h6       { font-size: 24px; line-height: 32px; letter-spacing: -1px; }
+.myco-h7       { font-size: 20px; line-height: 28px; letter-spacing: 0; }
+.myco-body-xl  { font-size: 20px; line-height: 28px; }
+.myco-body-lg  { font-size: 18px; line-height: 26px; }
+.myco-body-md  { font-size: 16px; line-height: 24px; }
+.myco-body-sm  { font-size: 14px; line-height: 22px; }
+.myco-body-xs  { font-size: 12px; line-height: 20px; }
+.myco-upper    { text-transform: uppercase; letter-spacing: 1px; }
+.w-300 { font-weight: 300; } .w-400 { font-weight: 400; } .w-500 { font-weight: 500; } .w-600 { font-weight: 600; }
+
+@media (max-width: 1023px) {
+  .myco-display, .myco-title-xl { font-size: 48px; line-height: 56px; letter-spacing: -3px; }  /* → H3 */
+  .myco-title { font-size: 36px; line-height: 44px; letter-spacing: -1px; }                    /* → H4 */
+  .myco-h5 { font-size: 24px; line-height: 32px; }                                              /* → H6 */
+  .myco-h6 { font-size: 20px; line-height: 28px; letter-spacing: 0; }                           /* → H7 */
+}
+@media (max-width: 719px) {
+  .myco-display, .myco-title-xl { font-size: 36px; line-height: 44px; letter-spacing: -1px; }  /* → H4 */
+  .myco-title, .myco-h4 { font-size: 28px; line-height: 36px; letter-spacing: -1px; }          /* → H5 */
+  .myco-h5 { font-size: 20px; line-height: 28px; letter-spacing: 0; }                           /* → H7 */
+  .myco-body-xl { font-size: 18px; line-height: 26px; }
+  .myco-body-lg { font-size: 16px; line-height: 24px; }
+}
+
+.myco-rte > * + * { margin-top: 12px; }
+.myco-rte--lg > * + * { margin-top: 16px; }
+
+/* ---------- buttons ---------- */
+.myco-btn {
+  --bg: rgba(255, 255, 255, .14); --fg: #fff; --bd: rgba(255, 255, 255, .35);
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 48px; padding: 0 24px; border-radius: var(--r-pill); border: 1px solid var(--bd);
+  background: var(--bg); color: var(--fg); font-size: 16px; line-height: 24px; font-weight: 400; white-space: nowrap;
+  transition: background-color .35s var(--ease-soft), color .35s, border-color .35s, transform .35s var(--ease-soft), box-shadow .35s;
+  -webkit-tap-highlight-color: transparent; isolation: isolate;
+}
+.myco-btn .myco-icon { transition: transform .45s var(--ease-out); }
+.myco-btn:hover .myco-icon { transform: translateX(4px); }
+.myco-btn:active { transform: scale(.98); }
+.myco-btn--lg { height: 56px; padding: 0 32px; font-weight: 500; }
+.myco-btn--glass { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.myco-btn--glass:hover { --bg: rgba(255, 255, 255, .24); --bd: rgba(255, 255, 255, .55); }
+.myco-btn--light { --bg: #fff; --fg: #010101; --bd: #fff; }
+.myco-btn--light:hover { --bg: #fdf1e6; box-shadow: 0 10px 30px -12px rgba(52, 21, 12, .45); }
+.myco-btn--outline-light { --bg: transparent; --bd: #fff; }
+.myco-btn--outline-light:hover { --bg: rgba(255, 255, 255, .12); }
+.myco-btn--dark { --bg: var(--myco-mahogany); --fg: #fff; --bd: var(--myco-mahogany); }
+.myco-btn--dark:hover { --bg: #6b2a17; box-shadow: 0 12px 28px -14px rgba(82, 32, 18, .7); }
+.myco-btn--outline-dark { --bg: transparent; --fg: var(--myco-mahogany); --bd: var(--myco-mahogany); }
+.myco-btn--outline-dark:hover { --bg: var(--myco-mahogany); --fg: #fff; }
+@media (max-width: 719px) { .myco-btn { height: 48px; padding: 0 22px; } .myco-btn--lg { height: 52px; } }
+
+/* ---------- surfaces ---------- */
+.myco-glass { background: rgba(0, 0, 0, .3); -webkit-backdrop-filter: blur(25px); backdrop-filter: blur(25px); border-radius: var(--r-16); }
+
+/* section heading block */
+.myco-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.myco-head__text { max-width: 600px; }
+.myco-head__text p { margin-top: 16px; }
+.myco-head--center { flex-direction: column; align-items: center; text-align: center; }
+.myco-head--center .myco-head__text { max-width: 640px; }
+@media (max-width: 719px) { .myco-head { flex-direction: column; align-items: flex-start; } .myco-head--center { align-items: center; } }
+
+/* ---------- horizontal rows (myco-row) ---------- */
+myco-row { display: block; position: relative; }
+.myco-row__scroller {
+  display: flex; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: none; scrollbar-width: none; cursor: grab;
+  padding-inline: max(var(--myco-pad), calc((100vw - var(--myco-max)) / 2 + var(--myco-pad)));
+  scroll-padding-inline: max(var(--myco-pad), calc((100vw - var(--myco-max)) / 2 + var(--myco-pad)));
+}
+.myco-row__scroller::-webkit-scrollbar { display: none; }
+myco-row.is-ready .myco-row__scroller { scroll-snap-type: x proximity; }
+.myco-row__track { display: flex; gap: var(--myco-gap); width: max-content; will-change: transform; }
+.myco-row__track > * { flex: none; scroll-snap-align: start; }
+myco-row.is-drag .myco-row__scroller { cursor: grabbing; scroll-snap-type: none; }
+myco-row.is-drag .myco-row__scroller * { pointer-events: none; }
+
+/* cursor light on interactive cards */
+.myco-lit { position: relative; }
+.myco-lit::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .45s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, .14), transparent 60%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+}
+@media (hover: hover) { .myco-lit:hover::after { opacity: 1; } }
+
+/* ---------- reveal on view ---------- */
+.js [data-reveal] {
+  opacity: 0; translate: 0 26px; filter: blur(6px);
+  transition: opacity 1s var(--ease-soft), translate 1.1s var(--ease-soft), filter 1s var(--ease-soft);
+  transition-delay: calc(var(--d, 0) * 1s);
+}
+.js [data-reveal="right"] { translate: 90px 0; filter: none; transition-duration: 1s, 1.2s, 0s; transition-timing-function: ease, var(--ease-out), ease; }
+.js [data-reveal="scale"] { translate: 0 30px; scale: .96; filter: none; transition-property: opacity, translate, scale; transition-duration: 1s, 1.1s, 1.1s; }
+.js [data-reveal="fade"] { translate: 0 0; filter: none; transition-duration: 1.6s; }
+.js [data-reveal].is-in { opacity: 1; translate: 0 0; scale: 1; filter: none; }
+
+/* ---------- float / parallax helpers ---------- */
+myco-float, myco-parallax { display: block; will-change: transform; }
+
+/* ---------- floating chat ---------- */
+.myco-chat {
+  position: fixed; right: 32px; bottom: 32px; z-index: 40; width: 68px; height: 68px; border-radius: 20px;
+  display: grid; place-items: center; background: #522012; color: #fff;
+  box-shadow: 0 14px 34px -10px rgba(44, 29, 17, .55);
+  transition: transform .4s var(--ease-soft), opacity .8s ease, filter .8s ease;
+}
+.myco-chat:hover { transform: translateY(-3px); }
+.myco-intro .myco-chat { opacity: 0; filter: blur(10px); pointer-events: none; }
+@media (max-width: 719px) { .myco-chat { right: 16px; bottom: 16px; width: 56px; height: 56px; border-radius: 16px; } .myco-chat svg { width: 30px; height: 30px; } }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .js [data-reveal] { opacity: 1; translate: none; filter: none; scale: 1; }
+}
+
+/* ---------- living backgrounds (<myco-shadow>, assets/myco-shadow.js) ---------- */
+myco-shadow { position: absolute; inset: 0; display: block; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.myco-shadow__gl, .myco-shadow__creep { position: absolute; inset: 0; width: 100%; height: 100%; }
+.myco-shadow__gl { opacity: 0; transition: opacity 1.2s ease; }
+.myco-shadow__gl.is-on { opacity: 1; }
+.myco-shadow__creep { mix-blend-mode: multiply; opacity: .9; }
+
+/* section heading colours */
+.myco-on-dark { color: #fff; }
+.myco-on-light { color: var(--myco-text); }
+.myco-muted { color: var(--myco-brown); }
+.myco-icon-circle { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; }
+.myco-chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 6px; font-size: 14px; line-height: 22px; background: rgba(255, 255, 255, .2); color: #fff; }
+.myco-stars { display: flex; gap: 4px; color: var(--myco-star); }
+myco-thread { display: block; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+myco-thread canvas { width: 100%; height: 100%; }

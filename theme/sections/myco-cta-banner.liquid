@@ -1,0 +1,42 @@
+{%- comment -%}
+  CTA banner — "Your Wellness Journey Just Got More Interesting." (Figma: Homepage V2 › CTA)
+  Rounded card with a living background (sway + creeping threads) and a floating reishi.
+{%- endcomment -%}
+{{ 'myco-cta-banner.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'myco-mycelium.js' | asset_url }}" defer></script>
+<script src="{{ 'myco-shadow.js' | asset_url }}" defer></script>
+{%- assign s = section.settings -%}
+<section class="cta myco-section" aria-labelledby="cta-title-{{ section.id }}">
+  <div class="myco-wrap">
+    <div class="cta__card" data-reveal="scale">
+      <myco-shadow class="cta__bg" data-amp="24" data-freq="2.5" data-creep="l b r" data-creep-color="72,98,36" data-creep-alpha=".3" data-creep-blur="4">
+        {% render 'myco-image', image: s.bg, fallback: 'myco-ctabg.webp', class: 'myco-bg', alt: '' %}
+      </myco-shadow>
+      <div class="cta__copy">
+        <h2 id="cta-title-{{ section.id }}" class="myco-title w-300 myco-on-light">{{ s.heading }}</h2>
+        <div class="cta__text myco-body-md myco-rte">{{ s.text }}</div>
+        {% render 'myco-button', label: s.button_label, url: s.button_url, style: 'dark', arrow: true %}
+      </div>
+      <myco-float class="cta__art" data-amp="10" data-rot="3" data-mouse="18" aria-hidden="true">
+        {% render 'myco-image', image: s.image, fallback: 'myco-mushroom2.webp', alt: '', class: 'cta__img', sizes: '(min-width: 1024px) 480px, 70vw' %}
+      </myco-float>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CTA banner",
+  "tag": "div",
+  "class": "section-cta-banner",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your Wellness Journey Just Got More Interesting." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Life's complicated enough. Wellness doesn't have to be.</p><p>Wherever you're going, whatever you're doing, we're here to bring a little more mushroom into your life.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Get Your Shroom On" },
+    { "type": "url", "id": "button_url", "label": "Link", "default": "/collections/all" },
+    { "type": "image_picker", "id": "image", "label": "Mushroom image (cut-out)" },
+    { "type": "image_picker", "id": "bg", "label": "Background image" }
+  ],
+  "presets": [ { "name": "CTA banner" } ]
+}
+{% endschema %}

@@ -1,0 +1,39 @@
+/* Product carousel — "How Do You Take Your Mushrooms?" */
+.pc { color: #fff; background: #7f9a96; padding-block: 120px; }
+.pc__bg { z-index: 0; }
+.pc__bg .myco-bg { object-position: 50% 30%; }
+/* continues the hero's cream into the photo */
+.pc__fade { position: absolute; inset: 0 0 auto; height: 260px; background: linear-gradient(#f3c180, rgba(243, 193, 128, 0)); pointer-events: none; }
+.pc__thread { position: absolute; left: 0; right: 0; top: 0; height: 200px; z-index: 1; pointer-events: none; }
+.pc .myco-wrap, .pc__row { position: relative; z-index: 2; }
+.pc__head { margin-bottom: 48px; }
+.pc__head .myco-head__text { max-width: 640px; }
+.pc__head h2 { text-shadow: 0 2px 30px rgba(44, 29, 17, .18); }
+
+.pc__card {
+  width: 392px; min-height: 686px; padding: 24px; display: flex; flex-direction: column;
+  background: rgba(0, 0, 0, .3); border-radius: var(--r-16); overflow: hidden;
+}
+.pc__name { margin-bottom: 8px; }
+.pc__media { flex: none; height: 300px; display: grid; place-items: center; margin: 0 -24px 16px; overflow: visible; }
+.pc__img { height: 300px; max-width: none; width: auto; object-fit: contain; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .28)); transition: transform .8s var(--ease-out); }
+.pc__card:hover .pc__img { transform: translateY(-6px) scale(1.03); }
+.pc__body { flex: 1; }
+.pc__title { margin-bottom: 12px; }
+.pc__text { color: rgba(255, 255, 255, .92); }
+.pc__text > * + * { margin-top: 12px; }
+.pc__btn { width: 100%; margin-top: 24px; }
+
+@media (max-width: 1023px) {
+  .pc { padding-block: 96px; }
+  .pc__card { width: 340px; min-height: 620px; }
+  .pc__media { height: 260px; }
+  .pc__img { height: 260px; }
+}
+@media (max-width: 719px) {
+  .pc { padding-block: 72px; }
+  .pc__head { margin-bottom: 32px; }
+  .pc__card { width: min(82vw, 320px); min-height: 0; padding: 20px; }
+  .pc__media { height: 220px; }
+  .pc__img { height: 220px; }
+}

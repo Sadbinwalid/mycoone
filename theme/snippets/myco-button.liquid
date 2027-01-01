@@ -1,0 +1,8 @@
+{%- comment -%}
+  Pill button / link.  style: light | outline-light | glass | dark | outline-dark
+  label, url, arrow (true/false), class, size ('lg' = 56px hero buttons)
+{%- endcomment -%}
+<a class="myco-btn myco-btn--{{ style | default: 'glass' }}{% if size == 'lg' %} myco-btn--lg{% endif %}{% if class %} {{ class }}{% endif %}" href="{{ url | default: '#' }}">
+  <span>{{ label }}</span>
+  {%- if arrow %}{% render 'myco-icon', name: 'arrow', size: 20 %}{% endif -%}
+</a>

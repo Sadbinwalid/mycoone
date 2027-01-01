@@ -1,0 +1,33 @@
+/* Best sellers — "The Good Stuff." */
+.gs { background: #b98a55; color: #fff; padding-block: 120px; }
+.gs__wrap, .gs__row { position: relative; z-index: 1; }
+.gs .myco-head { margin-bottom: 48px; }
+.gs .myco-head__text { max-width: 440px; }
+.gs__card {
+  width: 392px; padding: 16px 20px 24px; border-radius: var(--r-16); display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: rgba(70, 40, 16, .22); -webkit-backdrop-filter: blur(25px); backdrop-filter: blur(25px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.gs__chip { align-self: flex-start; }
+.gs__media { display: grid; place-items: center; height: 248px; width: 100%; margin: 4px 0 24px; }
+.gs__img { height: 250px; width: auto; max-width: none; object-fit: contain; filter: drop-shadow(0 16px 20px rgba(44, 24, 8, .3)); transition: transform .8s var(--ease-out); }
+.gs__card:hover .gs__img { transform: translateY(-6px) rotate(-2deg) scale(1.03); }
+.gs__title a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.gs__desc { margin-top: 12px; color: rgba(255, 255, 255, .85); max-width: 330px; min-height: 44px; }
+.gs__meta { display: flex; align-items: center; gap: 8px; margin: 20px 0 20px; }
+.gs__rating { display: inline-flex; align-items: center; gap: 4px; }
+.gs__form, .gs__btn { width: 100%; }
+
+@media (max-width: 1023px) {
+  .gs { padding-block: 96px; }
+  .gs__card { width: 320px; }
+  .gs__media { height: 220px; }
+  .gs__img { height: 240px; }
+}
+@media (max-width: 719px) {
+  .gs { padding-block: 72px; }
+  .gs .myco-head { margin-bottom: 32px; gap: 20px; }
+  .gs__card { width: min(76vw, 300px); }
+  .gs__media { height: 190px; }
+  .gs__img { height: 210px; }
+}

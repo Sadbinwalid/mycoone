@@ -1,0 +1,34 @@
+/* UGC wall */
+.ug { background: #fff; padding-block: 104px 120px; }
+.ug__text { margin-top: 16px; }
+.ug__text p + p { margin-top: 12px; }
+.ug__tag { display: inline-block; margin-top: 16px; color: var(--myco-text); text-decoration: underline; text-underline-offset: 3px; }
+.ug__row { margin-top: 40px; }
+/* desktop: centred strip, outer tiles run off the edges */
+.ug__track { align-items: center; gap: 14px; }
+@media (min-width: 1024px) {
+  .ug__row .myco-row__scroller { display: block; padding-inline: 0; overflow: clip; cursor: default; }
+  .ug__track { position: relative; left: 50%; translate: -50% 0; }
+}
+.ug__tile { position: relative; width: 354px; height: 512px; border-radius: var(--r-8); overflow: hidden; background: #ddd; scroll-snap-align: center; }
+.ug__tile.is-mid { width: 374px; height: 580px; }
+.ug__img, .ug__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.ug__tile:hover .ug__img, .ug__tile:hover .ug__vid { transform: scale(1.04); }
+.ug__chip {
+  position: absolute; left: 12px; right: 12px; top: 12px; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 4px;
+  border-radius: 40px; color: #fff; font-size: 14px; background: rgba(0, 0, 0, .18); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.ug__chip-ic { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, .55); }
+.ug__cta { display: flex; justify-content: center; margin-top: 40px; }
+@media (max-width: 1023px) {
+  .ug { padding-block: 88px; }
+  .ug__tile { width: 300px; height: 440px; }
+  .ug__tile.is-mid { width: 316px; height: 480px; }
+}
+@media (max-width: 719px) {
+  .ug { padding-block: 64px; }
+  .ug__row { margin-top: 28px; }
+  .ug__row.is-ready .myco-row__scroller { scroll-snap-type: x mandatory; }
+  .ug__tile, .ug__tile.is-mid { width: 72vw; height: 104vw; max-height: 480px; }
+  .ug__cta { margin-top: 28px; }
+}

@@ -1,0 +1,15 @@
+{%- comment -%}
+  Responsive image with an asset fallback.
+  - image:    an image_picker value (optional). When set, Shopify serves a srcset from the CDN.
+  - fallback: asset file name used when no image is picked (the exported Figma artwork).
+  - alt, width, height, class, sizes, loading ('lazy' default, use 'eager' above the fold), fetchpriority
+{%- endcomment -%}
+{%- liquid
+  assign load = loading | default: 'lazy'
+  assign sz = sizes | default: '100vw'
+-%}
+{%- if image != blank -%}
+  {{ image | image_url: width: 2400 | image_tag: widths: '480, 768, 1024, 1440, 1920, 2400', sizes: sz, loading: load, class: class, alt: alt | default: image.alt }}
+{%- else -%}
+  <img src="{{ fallback | asset_url }}" alt="{{ alt | escape }}"{% if width %} width="{{ width }}"{% endif %}{% if height %} height="{{ height }}"{% endif %}{% if class %} class="{{ class }}"{% endif %} loading="{{ load }}" decoding="async"{% if fetchpriority %} fetchpriority="{{ fetchpriority }}"{% endif %} draggable="false">
+{%- endif -%}

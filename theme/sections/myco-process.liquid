@@ -1,0 +1,65 @@
+{%- comment -%}
+  Process accordion — "Nature Does Its Thing." (Figma: Homepage V2 › Process)
+  One step open at a time; height animates (myco-accordion), the illustration fades and
+  settles in. Blocks: step (title, text, image). Step numbers are automatic.
+{%- endcomment -%}
+{{ 'myco-process.css' | asset_url | stylesheet_tag }}
+
+<section class="pr myco-section" aria-label="{{ section.settings.label | escape }}">
+  <div class="myco-wrap">
+    <myco-accordion class="pr__list" data-single>
+      {%- for block in section.blocks -%}
+        <details class="pr__item myco-acc" {{ block.shopify_attributes }}{% if forloop.first %} open{% endif %} data-reveal style="--d:{{ forloop.index0 | times: 0.08 }}">
+          <summary class="pr__sum">
+            <span class="pr__num myco-h7">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            <h3 class="pr__title myco-h6 w-400">{{ block.settings.title }}</h3>
+            <span class="pr__plus" aria-hidden="true"></span>
+          </summary>
+          <div class="myco-acc__body pr__body">
+            <div class="pr__inner">
+              <div class="pr__copy">
+                <p class="pr__otitle myco-h5 w-400" aria-hidden="true">{{ block.settings.title }}</p>
+                <div class="pr__text myco-body-lg myco-rte">{{ block.settings.text }}</div>
+              </div>
+              <div class="pr__art">{% render 'myco-image', image: block.settings.image, fallback: block.settings.fallback, alt: '', class: 'pr__img', sizes: '(min-width: 1024px) 500px, 90vw' %}</div>
+            </div>
+          </div>
+        </details>
+      {%- endfor -%}
+    </myco-accordion>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Process accordion",
+  "tag": "div",
+  "class": "section-process",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Section label (screen readers)", "default": "How it works" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Nature Does Its Thing." },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Beneath the surface is a fascinating world called mycelium.</p>" },
+        { "type": "image_picker", "id": "image", "label": "Illustration" },
+        { "type": "text", "id": "fallback", "label": "Theme image (used when no image is picked)", "default": "myco-process.webp" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Process accordion",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Nature Does Its Thing.", "text": "<p>Beneath the surface is a fascinating world called mycelium.<br>It's the part of fungi most people never think about. We think about it. A lot.</p>" } },
+        { "type": "step", "settings": { "title": "We Get a Little Nerdy.", "text": "<p>We grow our own living mycelium in liquid, using technology we patented ourselves.</p>" } },
+        { "type": "step", "settings": { "title": "You Get the Good Stuff.", "text": "<p>Living mycelium in a tea you sip, a patch you stick and a mask you smooth on.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
