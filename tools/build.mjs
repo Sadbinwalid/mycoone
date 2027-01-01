@@ -25,6 +25,17 @@ engine.registerTag('section', class extends Tag {
   *render(ctx) { return renderSection(this.name, this.name, {}, ctx.getAll()); }
 });
 
+// {% form 'type', id: …, class: … %} … {% endform %} : Shopify's form tag, emulated as a plain <form>
+engine.registerTag('form', class extends Tag {
+  constructor(token, remain, liquid) { super(token, remain, liquid);
+    const a = token.args; this.type = (a.match(/^\s*['"]([\w-]+)['"]/) || [])[1];
+    this.id = (a.match(/id:\s*['"]([^'"]+)['"]/) || [])[1]; this.cls = (a.match(/class:\s*['"]([^'"]+)['"]/) || [])[1];
+    this.tpls = []; const stream = liquid.parser.parseStream(remain).on('tag:endform', () => stream.stop())
+      .on('template', t => this.tpls.push(t)).on('end', () => { throw new Error('unclosed form'); }); stream.start(); }
+  *render(ctx, emitter) { emitter.write(`<form method="post" action="/${this.type === 'customer' ? 'contact' : this.type}"${this.id ? ` id="${this.id}"` : ''}${this.cls ? ` class="${this.cls}"` : ''} accept-charset="UTF-8">`);
+    ctx.push({ form: {} }); yield this.liquid.renderer.renderTemplates(this.tpls, ctx, emitter); ctx.pop(); emitter.write('</form>'); }
+});
+
 /* ---------- Shopify filters ---------- */
 engine.registerFilter('asset_url', v => `assets/${v}`);
 engine.registerFilter('stylesheet_tag', v => `<link rel="stylesheet" href="${v}">`);
